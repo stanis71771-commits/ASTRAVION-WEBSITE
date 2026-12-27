@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101113">
+<meta name="description" content="ASTRAVION — an independent multiplayer space game in development.">
+<title>ASTRAVION — From the skies to the stars</title>
+<style>
+:root{color-scheme:dark;--gold:#e5c27b;--muted:#b9b8b2;--ink:#101113}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:#f4f1e8;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit}button{font:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:1180px;margin:auto;padding:1.75rem clamp(1.25rem,5vw,4rem);position:relative;z-index:1}
+.brand{font-family:Georgia,serif;color:var(--gold);font-size:clamp(1.1rem,3vw,1.5rem);letter-spacing:.18em;text-decoration:none}
+.languages{display:flex;gap:.45rem}.languages button{color:var(--muted);background:transparent;border:1px solid transparent;padding:.45rem .6rem;border-radius:4px;cursor:pointer}.languages button[aria-pressed=true]{color:var(--gold);border-color:#9c7945}
+.hero{min-height:75vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:5rem 1.3rem 6rem;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 85%,#8f65352b 0,transparent 58%),radial-gradient(ellipse at 50% 0%,#24272d 0,transparent 65%)}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(circle,#fff9 0 1px,transparent 1.7px),radial-gradient(circle,#e5c27b88 0 1px,transparent 1.5px);background-size:139px 173px,227px 193px;background-position:29px 19px,91px 72px;opacity:.34}
+.hero:after{content:"";position:absolute;z-index:-1;left:50%;top:70%;transform:translateX(-50%);width:130%;height:65vw;min-height:340px;border-radius:50%;background:#151619;box-shadow:0 -1px 5px #d4ae6e66,0 -15px 95px #b28a4130;pointer-events:none}
+.content{max-width:850px}.status{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.15rem,9vw,6.5rem);letter-spacing:.1em;margin:.4em 0 .22em;line-height:1.1;color:var(--gold);text-shadow:0 6px 45px #c79d4940}
+.tagline{font-size:clamp(.85rem,2.4vw,1.3rem);text-transform:uppercase;letter-spacing:.18em;margin:0 0 1.8rem;line-height:1.8}
+.description{font-size:clamp(1rem,2vw,1.15rem);line-height:1.8;color:var(--muted);max-width:590px;margin:auto}
+footer{border-top:1px solid #ffffff13;max-width:1180px;margin:auto;padding:1.5rem clamp(1.25rem,5vw,4rem);color:var(--muted);font-size:.8rem}
+@media(max-width:420px){header{padding:1.15rem .85rem;gap:.5rem}.brand{letter-spacing:.08em}.languages{gap:0}.languages button{padding:.35rem .45rem}h1{letter-spacing:.055em}.hero{min-height:77vh}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./" aria-label="ASTRAVION home">ASTRAVION</a><nav class="languages" aria-label="Language"><button type="button" lang="en" aria-pressed="true" data-lang="en">EN</button><button type="button" lang="es" aria-pressed="false" data-lang="es">ES</button><button type="button" lang="ru" aria-pressed="false" data-lang="ru">RU</button></nav></header>
+<main class="hero"><div class="content">
+<p class="status" id="status">In development</p>
+<h1>ASTRAVION</h1>
+<p class="tagline" id="tagline">From the skies to the stars</p>
+<p class="description" id="description">An independent multiplayer space game. Discover a new universe, develop your ship and engage in space battles.</p>
+</div></main>
+<footer>© ASTRAVION</footer>
+<script>
+const translations={
+en:{status:"In development",tagline:"From the skies to the stars",description:"An independent multiplayer space game. Discover a new universe, develop your ship and engage in space battles."},
+es:{status:"En desarrollo",tagline:"Del cielo a las estrellas",description:"Un videojuego espacial multijugador independiente. Descubre un nuevo universo, desarrolla tu nave y participa en batallas espaciales."},
+ru:{status:"В разработке",tagline:"От небес к звёздам",description:"Независимая многопользовательская космическая игра. Открой новую вселенную, развивай свой корабль и участвуй в космических сражениях."}
+};
+document.querySelectorAll("[data-lang]").forEach(button=>button.addEventListener("click",()=>{
+const lang=button.dataset.lang;document.documentElement.lang=lang;
+for(const [id,value] of Object.entries(translations[lang]))document.getElementById(id).textContent=value;
+document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+}));
+</script>
+</body>
+</html>
